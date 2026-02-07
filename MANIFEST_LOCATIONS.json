@@ -1,0 +1,6 @@
+{
+  "manifests": [
+    {"path": "backend/pom.xml", "type": "maven", "directory": "backend"},
+    {"path": "frontend/package.json", "type": "npm", "directory": "frontend"}
+  ]
+}
