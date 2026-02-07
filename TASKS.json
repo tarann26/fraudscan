@@ -1,0 +1,86 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "description": "Project Scaffold & Docker Infrastructure",
+      "files": [
+        "docker-compose.yml",
+        "backend/Dockerfile",
+        "backend/pom.xml",
+        "backend/src/main/resources/application.yml",
+        "frontend/vite.config.js",
+        "frontend/package.json"
+      ],
+      "test_file": "tests/unit/test_task_1_scaffold.py",
+      "architecture_file": "architecture/task-1.md"
+    },
+    {
+      "id": "task-2",
+      "description": "Backend Data Models, Schema & Repository Layer",
+      "files": [
+        "backend/src/main/java/com/fraudscan/FraudScanApplication.java",
+        "backend/src/main/java/com/fraudscan/model/Claim.java",
+        "backend/src/main/java/com/fraudscan/model/AlertEvent.java",
+        "backend/src/main/java/com/fraudscan/repository/ClaimRepository.java",
+        "backend/src/main/java/com/fraudscan/repository/AlertRepository.java",
+        "backend/src/main/resources/schema.sql"
+      ],
+      "test_file": "backend/src/test/java/com/fraudscan/repository/RepositoryLayerTest.java",
+      "architecture_file": "architecture/task-2.md"
+    },
+    {
+      "id": "task-3",
+      "description": "Rule-Based Scoring Engine & Kafka Consumer",
+      "files": [
+        "backend/src/main/java/com/fraudscan/scoring/rules/ScoringRule.java",
+        "backend/src/main/java/com/fraudscan/scoring/rules/DuplicateVinRule.java",
+        "backend/src/main/java/com/fraudscan/scoring/rules/HighRepairCostRule.java",
+        "backend/src/main/java/com/fraudscan/scoring/rules/ShortTimeToClaimRule.java",
+        "backend/src/main/java/com/fraudscan/scoring/ScoringEngine.java",
+        "backend/src/main/java/com/fraudscan/consumer/ClaimEventConsumer.java"
+      ],
+      "test_file": "backend/src/test/java/com/fraudscan/scoring/ScoringEngineTest.java",
+      "architecture_file": "architecture/task-3.md"
+    },
+    {
+      "id": "task-4",
+      "description": "REST Alert API & Backend Tests",
+      "files": [
+        "backend/src/main/java/com/fraudscan/api/AlertController.java",
+        "backend/src/main/java/com/fraudscan/api/ClaimRequest.java",
+        "backend/src/test/java/com/fraudscan/scoring/ScoringEngineTest.java",
+        "backend/src/test/java/com/fraudscan/api/AlertControllerTest.java"
+      ],
+      "test_file": "backend/src/test/java/com/fraudscan/api/AlertControllerTest.java",
+      "architecture_file": "architecture/task-4.md"
+    },
+    {
+      "id": "task-5",
+      "description": "Vue.js Analyst Dashboard",
+      "files": [
+        "frontend/src/main.js",
+        "frontend/src/router/index.js",
+        "frontend/src/stores/alerts.js",
+        "frontend/src/views/AlertFeed.vue",
+        "frontend/src/views/AlertDetail.vue",
+        "frontend/src/components/ScoreBreakdown.vue"
+      ],
+      "test_file": "frontend/src/tests/unit/alerts.test.js",
+      "architecture_file": "architecture/task-5.md"
+    },
+    {
+      "id": "task-6",
+      "description": "CI Pipeline & Architecture Decision Records",
+      "files": [
+        ".github/workflows/ci.yml",
+        "docs/decisions/ADR-001-postgres-over-aurora-oracle.md",
+        "docs/decisions/ADR-002-kafka-over-storm.md",
+        "docs/decisions/ADR-003-rest-over-graphql.md",
+        "docs/decisions/ADR-004-db-config-over-redis-cache.md",
+        "docs/decisions/ADR-005-kubernetes-future.md"
+      ],
+      "test_file": "backend/src/test/java/com/fraudscan/ci/CiArtifactsTest.java",
+      "architecture_file": "architecture/task-6.md"
+    }
+  ]
+}
