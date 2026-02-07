@@ -1,0 +1,25 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/fraudscan
+    username: fraudscan
+    password: fraudscan
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  sql:
+    init:
+      mode: always
+  kafka:
+    bootstrap-servers: kafka:9092
+    consumer:
+      group-id: fraudscan-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+
+scoring:
+  repair-cost-threshold: 10000
+  time-to-claim-days: 3
+  duplicate-vin-window-days: 30
