@@ -27,6 +27,19 @@ class CiArtifactsTest {
         }
     }
 
+    /**
+     * SnakeYAML parses the YAML key "on" as boolean true.
+     * This helper retrieves the "on" block using either key.
+     */
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> getOnBlock(Map<String, Object> parsed) {
+        Object onBlock = parsed.get("on");
+        if (onBlock == null) {
+            onBlock = parsed.get(true);
+        }
+        return (Map<String, Object>) onBlock;
+    }
+
     @SuppressWarnings("unchecked")
     private List<Map<String, Object>> getSteps(Map<String, Object> parsed, String jobName) {
         Map<String, Object> jobs = (Map<String, Object>) parsed.get("jobs");
@@ -45,7 +58,7 @@ class CiArtifactsTest {
     @SuppressWarnings("unchecked")
     void test_ci_yml_has_push_trigger() throws IOException {
         Map<String, Object> parsed = parseCiYml();
-        Map<String, Object> on = (Map<String, Object>) parsed.get("on");
+        Map<String, Object> on = getOnBlock(parsed);
         assertNotNull(on, "'on' key must exist");
         assertTrue(on.containsKey("push"), "'on.push' trigger must exist");
     }
@@ -54,7 +67,7 @@ class CiArtifactsTest {
     @SuppressWarnings("unchecked")
     void test_ci_yml_has_pull_request_trigger() throws IOException {
         Map<String, Object> parsed = parseCiYml();
-        Map<String, Object> on = (Map<String, Object>) parsed.get("on");
+        Map<String, Object> on = getOnBlock(parsed);
         assertNotNull(on, "'on' key must exist");
         Map<String, Object> pr = (Map<String, Object>) on.get("pull_request");
         assertNotNull(pr, "'on.pull_request' trigger must exist");
